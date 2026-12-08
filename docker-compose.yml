@@ -1,0 +1,18 @@
+# Вариант А (модуль внутри приложения):  docker compose up --build
+# Вариант Б (отдельный сервис модели):   SCORER=http docker compose up --build
+# Файл не проверялся в Docker: проверьте запуск у себя.
+services:
+  app:
+    build: .
+    ports: ["8000:8000"]
+    volumes: ["./data:/srv/data"]
+    environment:
+      DATA_DIR: /srv/data
+      SCORER: ${SCORER:-local}
+      ML_SERVICE_URL: http://ml:8001
+      PUBLIC_URL: ${PUBLIC_URL:-}
+    depends_on: [ml]
+  ml:
+    build: { context: ., dockerfile: ml_service/Dockerfile }
+    volumes: ["./data:/srv/data"]
+    environment: { MODEL_PATH: /srv/data/models/model.joblib }

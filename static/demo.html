@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Тестовая страница</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 720px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        line-height: 1.5;
+      }
+      section {
+        height: 60vh;
+        border-top: 1px dashed #999;
+        padding-top: 1rem;
+      }
+      button {
+        padding: 0.6rem 1rem;
+        margin: 0.3rem 0.3rem 0.3rem 0;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+      #status {
+        padding: 0.7rem 1rem;
+        border-radius: 8px;
+        margin: 1rem 0;
+        background: #eee;
+        color: #111;
+      }
+      #status.ok {
+        background: #d1fae5;
+      }
+      #status.bad {
+        background: #fee2e2;
+      }
+      #log {
+        position: sticky;
+        bottom: 0;
+        background: #fff;
+        border-top: 2px solid #333;
+        padding: 0.5rem 0;
+        font-family: monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Тестовая страница</h1>
+    <p>
+      Обычная страница сайта с подключённым счётчиком. Прокрутите её, нажмите
+      кнопки, затем откройте <a href="/">панель</a>: ваш визит появится в
+      обзоре.
+    </p>
+    <div id="status">Проверяю, подключился ли счётчик…</div>
+    <button id="b-click">Обычная кнопка (клик)</button>
+    <button id="b-goal">Записаться на приём (цель)</button>
+    <section>Блок 1: прокручивайте страницу вниз</section>
+    <section>Блок 2</section>
+    <section>Блок 3</section>
+    <div id="log">
+      Отправлено событий: просмотров 0, кликов 0, прокруток 0, целей 0
+    </div>
+    <script>
+      var site = new URLSearchParams(location.search).get("site") || "demo";
+      var s = document.createElement("script");
+      s.src = "/tracker/tracker.js";
+      s.setAttribute("data-site", site);
+      s.setAttribute("data-endpoint", "/collect");
+      document.head.appendChild(s);
+      var cnt = { pageview: 0, click: 0, scroll: 0, goal: 0 };
+      function render() {
+        document.getElementById("log").textContent =
+          "Отправлено событий: просмотров " +
+          cnt.pageview +
+          ", кликов " +
+          cnt.click +
+          ", прокруток " +
+          cnt.scroll +
+          ", целей " +
+          cnt.goal;
+      }
+      window.addEventListener("wa:event", function (e) {
+        cnt[e.detail] = (cnt[e.detail] || 0) + 1;
+        render();
+      });
+      document.getElementById("b-goal").onclick = function () {
+        if (window.waGoal) {
+          waGoal();
+        } else {
+          alert("Счётчик не подключён: см. сообщение вверху страницы");
+        }
+      };
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          var st = document.getElementById("status");
+          if (typeof window.waGoal === "function") {
+            st.className = "ok";
+            st.textContent =
+              "Счётчик подключён (сайт: " +
+              site +
+              "). События отправляются на сервер.";
+          } else {
+            st.className = "bad";
+            st.textContent =
+              "Счётчик не загрузился. Откройте страницу через сервер (http://localhost:8000/demo), а не двойным щелчком по файлу, и проверьте, что сервер запущен.";
+          }
+        }, 700);
+      });
+    </script>
+  </body>
+</html>

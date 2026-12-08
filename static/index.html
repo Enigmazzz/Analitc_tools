@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>SitePulse — аналитика и проверка сайта</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span>SitePulse</div>
+    <nav class="nav" id="nav" aria-label="Разделы"></nav>
+    <div class="spacer"></div>
+    <div class="side-foot">
+      <button class="btn small" id="theme" type="button">Тёмная тема</button>
+      <span id="mode-note"></span>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <h1 id="title">Обзор</h1>
+      <select class="field" id="site" aria-label="Сайт"></select>
+      <select class="field" id="days" aria-label="Период">
+        <option value="7">7 дней</option><option value="30" selected>30 дней</option><option value="90">90 дней</option>
+      </select>
+      <button class="btn" id="xlsx" type="button">⬇ Скачать Excel</button>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/static/vendor/chart.umd.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
